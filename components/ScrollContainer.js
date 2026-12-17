@@ -2,26 +2,37 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { Observer } from "gsap/dist/Observer";
+import WorkSample from "./WorkSample";
+import workSamples from "../data/workSamples";
 
 gsap.registerPlugin(Observer);
 
+const SLIDE_COPIES = 3;
+
 export default function ScrollContainer() {
-    const containerRef = useRef(null);
     const trackRef = useRef(null);
 
+    // Set up infinite slide navigation
     useEffect(() => {
-        const container = containerRef.current;
         const track = trackRef.current;
-        const slides = gsap.utils.toArray(".horizontal-item", track);
 
-        const slideCount = 5;
+        if (!track || !workSamples.length) return;
+
+        const slides = gsap.utils.toArray(
+            ".horizontal-item",
+            track
+        );
+
+        const slideCount = workSamples.length;
+
         let currentSlide = slideCount;
         let animating = false;
 
-        // Start on the middle set of slides
-        gsap.set(track, {
-            x: -slides[currentSlide].offsetLeft,
-        });
+        const context = gsap.context(() => {
+            gsap.set(track, {
+                x: -slides[currentSlide].offsetLeft,
+            });
+        }, track);
 
         const goToSlide = (index) => {
             if (animating) return;
@@ -33,19 +44,18 @@ export default function ScrollContainer() {
                 x: -slides[currentSlide].offsetLeft,
                 duration: 0.65,
                 ease: "power2.inOut",
+
                 onComplete: () => {
-                    // Reset to the equivalent slide in the middle set
+                    // Reset position for infinite looping
                     if (currentSlide >= slideCount * 2) {
                         currentSlide -= slideCount;
-                        gsap.set(track, {
-                            x: -slides[currentSlide].offsetLeft,
-                        });
                     } else if (currentSlide < slideCount) {
                         currentSlide += slideCount;
-                        gsap.set(track, {
-                            x: -slides[currentSlide].offsetLeft,
-                        });
                     }
+
+                    gsap.set(track, {
+                        x: -slides[currentSlide].offsetLeft,
+                    });
 
                     animating = false;
                 },
@@ -58,33 +68,34 @@ export default function ScrollContainer() {
             preventDefault: true,
             onDown: () => goToSlide(currentSlide + 1),
             onUp: () => goToSlide(currentSlide - 1),
-            tolerance: 50,
+            tolerance: 200,
+            wheelSpeed: 0.5,
         });
 
         return () => {
             observer.kill();
             gsap.killTweensOf(track);
+            context.revert();
         };
     }, []);
 
-    const numbers = [1, 2, 3, 4, 5];
-
     return (
-        <div ref={containerRef} className="w-full h-full overflow-hidden">
+        <div className="w-full h-full overflow-hidden">
+
+            {/* Project slides */}
             <div ref={trackRef} className="flex w-full h-full">
-                {[0, 1, 2].map((copy) =>
-                    numbers.map((number) => (
+                {Array.from({ length: SLIDE_COPIES }, (_, copy) =>
+                    workSamples.map((sample) => (
                         <div
-                            key={`${copy}-${number}`}
-                            className="horizontal-item w-full h-full shrink-0 flex items-center justify-center"
+                            key={`${copy}-${sample.id}`}
+                            className="horizontal-item w-full h-full shrink-0"
                         >
-                            <div className="sample-number">
-                                {String(number).padStart(2, "0")}
-                            </div>
+                            <WorkSample sample={sample} />
                         </div>
                     ))
                 )}
             </div>
+
         </div>
     );
 }

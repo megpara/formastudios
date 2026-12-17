@@ -1,7 +1,7 @@
-
 import Layout from "../components/Layout";
 import ScrollContainer from "../components/ScrollContainer";
 import Timestamp from "../components/Timestamp";
+import Header from "../components/Header";
 
 export default function Home() {
     return (
@@ -13,9 +13,7 @@ export default function Home() {
             <div className="fixed inset-0 p-8 flex flex-col">
 
                 {/* Header */}
-                <div className="font-display tracking-normal h2">
-                    FormaStudios
-                </div>
+                <Header />
 
                 {/* Number section */}
                 <div className="flex-1 min-h-0">
@@ -26,9 +24,9 @@ export default function Home() {
                 <div className="flex text-sm font-serif justify-between w-full">
                     <div className="flex flex-col">
                         <div className="font-display uppercase text-xs">
-                            Email
+                            Contact
                         </div>
-                        <div>Instagram</div>
+                        <div>Email</div>
                     </div>
 
                     <div className="flex flex-col">
