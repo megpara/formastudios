@@ -1,5 +1,5 @@
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { Observer } from "gsap/dist/Observer";
 import WorkSample from "./WorkSample";
@@ -9,20 +9,17 @@ gsap.registerPlugin(Observer);
 
 const SLIDE_COPIES = 3;
 
-export default function ScrollContainer() {
+export default function ScrollContainer({ enabled = true }) {
     const trackRef = useRef(null);
+    const [slideKey, setSlideKey] = useState(0);
 
-    // Set up infinite slide navigation
     useEffect(() => {
-        const track = trackRef.current;
+        if (!enabled) return;
 
+        const track = trackRef.current;
         if (!track || !workSamples.length) return;
 
-        const slides = gsap.utils.toArray(
-            ".horizontal-item",
-            track
-        );
-
+        const slides = gsap.utils.toArray(".horizontal-item", track);
         const slideCount = workSamples.length;
 
         let currentSlide = slideCount;
@@ -46,7 +43,6 @@ export default function ScrollContainer() {
                 ease: "power2.inOut",
 
                 onComplete: () => {
-                    // Reset position for infinite looping
                     if (currentSlide >= slideCount * 2) {
                         currentSlide -= slideCount;
                     } else if (currentSlide < slideCount) {
@@ -57,6 +53,7 @@ export default function ScrollContainer() {
                         x: -slides[currentSlide].offsetLeft,
                     });
 
+                    setSlideKey((key) => key + 1);
                     animating = false;
                 },
             });
@@ -77,12 +74,10 @@ export default function ScrollContainer() {
             gsap.killTweensOf(track);
             context.revert();
         };
-    }, []);
+    }, [enabled]);
 
     return (
         <div className="w-full h-full overflow-hidden">
-
-            {/* Project slides */}
             <div ref={trackRef} className="flex w-full h-full">
                 {Array.from({ length: SLIDE_COPIES }, (_, copy) =>
                     workSamples.map((sample) => (
@@ -90,12 +85,14 @@ export default function ScrollContainer() {
                             key={`${copy}-${sample.id}`}
                             className="horizontal-item w-full h-full shrink-0"
                         >
-                            <WorkSample sample={sample} />
+                            <WorkSample
+                                sample={sample}
+                                slideKey={slideKey}
+                            />
                         </div>
                     ))
                 )}
             </div>
-
         </div>
     );
 }

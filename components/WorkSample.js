@@ -1,27 +1,42 @@
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 
 const HOVER_DELAY = 200;
 
-export default function WorkSample({ sample }) {
+export default function WorkSample({ sample, slideKey }) {
     const imageContainerRef = useRef(null);
     const videoRef = useRef(null);
     const buttonRef = useRef(null);
     const hoverTimeoutRef = useRef(null);
+    const mousePositionRef = useRef({ x: 0, y: 0 });
 
     const [isHovering, setIsHovering] = useState(false);
 
-    // Position button relative to image container
     const updateCursorPosition = (e) => {
-        const rect = imageContainerRef.current.getBoundingClientRect();
+        mousePositionRef.current = {
+            x: e.clientX,
+            y: e.clientY,
+        };
 
-        if (buttonRef.current) {
-            buttonRef.current.style.left = `${e.clientX - rect.left}px`;
-            buttonRef.current.style.top = `${e.clientY - rect.top}px`;
-        }
+        positionButton();
     };
 
-    // Show video and button after hover delay
+    const positionButton = () => {
+        const rect = imageContainerRef.current?.getBoundingClientRect();
+        if (!rect || !buttonRef.current) return;
+
+        buttonRef.current.style.left =
+            `${mousePositionRef.current.x - rect.left}px`;
+
+        buttonRef.current.style.top =
+            `${mousePositionRef.current.y - rect.top}px`;
+    };
+
+    // Recalculate after every slide transition
+    useEffect(() => {
+        if (isHovering) positionButton();
+    }, [slideKey, isHovering]);
+
     const handleMouseEnter = (e) => {
         clearTimeout(hoverTimeoutRef.current);
 
@@ -53,10 +68,7 @@ export default function WorkSample({ sample }) {
 
     return (
         <div className="w-full h-full flex items-center justify-center">
-
             <div className="w-3/4 xl:w-1/2 grid grid-cols-12 gap-6 items-center">
-
-                {/* Project image and video preview */}
                 <div
                     ref={imageContainerRef}
                     className="col-span-8 relative"
@@ -71,48 +83,47 @@ export default function WorkSample({ sample }) {
                             draggable="false"
                             className="w-full aspect-[4/3] object-cover object-top"
                         />
-                            {sample.previewVideo && (
-                                <video
-                                    ref={videoRef}
-                                    src={sample.previewVideo}
-                                    muted
-                                    playsInline
-                                    loop
-                                    preload="none"
-                                    className="absolute w-[65%] h-[75%] object-cover
-                                        top-1/2 left-1/2
-                                        -translate-x-1/2 -translate-y-1/2
-                                        opacity-0 scale-95
-                                        group-hover:opacity-100 group-hover:scale-100
-                                        transition-all duration-500
-                                        pointer-events-none"
-                                />
-                            )}
-                            {sample.link && (
-                                <a
-                                    ref={buttonRef}
-                                    href={sample.link}
-                                    target="_blank"
-                                    className={`absolute z-50 pointer-events-auto
-                                        -translate-x-1/2 -translate-y-1/2
-                                        bg-white text-black text-xs px-4 py-3
-                                        whitespace-nowrap
-                                        transition-opacity
-                                        ${isHovering
-                                            ? "opacity-100 duration-500 delay-300"
-                                            : "opacity-0 duration-100 delay-0"}`}
-                                    style={{
-                                        left: 0,
-                                        top: 0,
-                                    }}
-                                >
-                                    Visit site ↗
-                                </a>
-                            )}
-                    </div>                    
+
+                        {sample.previewVideo && (
+                            <video
+                                ref={videoRef}
+                                src={sample.previewVideo}
+                                muted
+                                playsInline
+                                loop
+                                preload="none"
+                                className="absolute w-[65%] h-[75%] object-cover
+                                    top-1/2 left-1/2
+                                    -translate-x-1/2 -translate-y-1/2
+                                    opacity-0 scale-95
+                                    group-hover:opacity-100 group-hover:scale-100
+                                    transition-all duration-500
+                                    pointer-events-none"
+                            />
+                        )}
+
+                        {sample.link && (
+                            <a
+                                ref={buttonRef}
+                                href={sample.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`absolute z-25 pointer-events-auto
+                                    -translate-x-1/2 -translate-y-1/2
+                                    bg-white text-black text-xs px-4 py-3
+                                    whitespace-nowrap
+                                    transition-opacity
+                                    ${isHovering
+                                        ? "opacity-100 duration-500 delay-300"
+                                        : "opacity-0 duration-100 delay-0"}`}
+                                style={{ left: 0, top: 0 }}
+                            >
+                                Visit site ↗
+                            </a>
+                        )}
+                    </div>
                 </div>
 
-                {/* Project information */}
                 <div className="col-span-4 flex flex-col justify-between h-[60%]">
                     <div className="flex flex-col gap-4">
                         <div className="text-sm font-serif">
@@ -132,7 +143,6 @@ export default function WorkSample({ sample }) {
                         {sample.category}
                     </span>
                 </div>
-
             </div>
         </div>
     );

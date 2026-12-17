@@ -1,7 +1,17 @@
 const workSamples = [
     {
-        id: "jones",
+        id: "rosanna",
         number: "01",
+        title: "Rosanna Tavarez",
+        description: "Full service web design & development",
+        category: "Squarespace",
+        image: "/rosanna.png",
+        previewVideo: "/rosanna.mov",
+        link: "https://rosannatavarez.com/",
+    },
+    {
+        id: "jones",
+        number: "02",
         title: "Jones",
         description: "Blog template development",
         category: "Shopify",
@@ -11,23 +21,13 @@ const workSamples = [
     },
     {
         id: "dalma",
-        number: "02",
+        number: "03",
         title: "Studio Dalma",
         description: "Web development",
         category: "Shopify",
         image: "/dalma.png",
         previewVideo: "/dalma.mov",
         link: "https://studiodalma.com/",
-    },
-    {
-        id: "rosanna",
-        number: "03",
-        title: "Rosanna Tavarez",
-        description: "Full service web design & development",
-        category: "Squarespace",
-        image: "/rosanna.png",
-        previewVideo: "/rosanna.mov",
-        link: "https://rosannatavarez.com/",
     },
     {
         id: "empara",
