@@ -1,7 +1,27 @@
 const workSamples = [
     {
-        id: "rosanna",
+        id: "jones",
         number: "01",
+        title: "Jones",
+        description: "Blog template development",
+        category: "Shopify",
+        image: "/jones.png",
+        previewVideo: "/jones.mov",
+        link: "https://quitwithjones.com/",
+    },
+    {
+        id: "dalma",
+        number: "02",
+        title: "Studio Dalma",
+        description: "Web development",
+        category: "Shopify",
+        image: "/dalma.png",
+        previewVideo: "/dalma.mov",
+        link: "https://studiodalma.com/",
+    },
+    {
+        id: "rosanna",
+        number: "03",
         title: "Rosanna Tavarez",
         description: "Full service web design & development",
         category: "Squarespace",
@@ -11,7 +31,7 @@ const workSamples = [
     },
     {
         id: "empara",
-        number: "02",
+        number: "04",
         title: "Empara",
         description: "Full service web design & development",
         category: "Next.js",
@@ -21,7 +41,7 @@ const workSamples = [
     },
     {
         id: "catherine",
-        number: "03",
+        number: "05",
         title: "Catherine Parenteau",
         description: "Full service web design & development",
         category: "Shopify",
@@ -31,7 +51,7 @@ const workSamples = [
     },
     {
         id: "settling",
-        number: "04",
+        number: "06",
         title: "Settling",
         description: "Web development",
         category: "Next.js",
@@ -41,7 +61,7 @@ const workSamples = [
     },
     {
         id: "welldone",
-        number: "05",
+        number: "07",
         title: "Well Done",
         description: "Full service web design & development",
         category: "Next.js",

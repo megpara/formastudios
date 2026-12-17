@@ -71,49 +71,45 @@ export default function WorkSample({ sample }) {
                             draggable="false"
                             className="w-full aspect-[4/3] object-cover object-top"
                         />
-
-                        {sample.previewVideo && (
-                            <video
-                                ref={videoRef}
-                                src={sample.previewVideo}
-                                muted
-                                playsInline
-                                loop
-                                preload="none"
-                                className="absolute w-[65%] h-[75%] object-cover
-                                    top-1/2 left-1/2
-                                    -translate-x-1/2 -translate-y-1/2
-                                    opacity-0 scale-95
-                                    group-hover:opacity-100 group-hover:scale-100
-                                    transition-all duration-500
-                                    pointer-events-none"
-                            />
-                        )}
-                        {sample.link && (
-                            <a
-                                ref={buttonRef}
-                                href={sample.link}
-                                target="_blank"
-                                className={`absolute z-50 pointer-events-auto
-                                    -translate-x-1/2 -translate-y-1/2
-                                    bg-white text-black text-xs px-4 py-3
-                                    whitespace-nowrap
-                                    transition-opacity
-                                    ${isHovering
-                                        ? "opacity-100 duration-500 delay-300"
-                                        : "opacity-0 duration-100 delay-0"}`}
-                                style={{
-                                    left: 0,
-                                    top: 0,
-                                }}
-                            >
-                                Visit site ↗
-                            </a>
-                        )}
-                    </div>
-
-                    {/* Project-specific cursor-following button */}
-                    
+                            {sample.previewVideo && (
+                                <video
+                                    ref={videoRef}
+                                    src={sample.previewVideo}
+                                    muted
+                                    playsInline
+                                    loop
+                                    preload="none"
+                                    className="absolute w-[65%] h-[75%] object-cover
+                                        top-1/2 left-1/2
+                                        -translate-x-1/2 -translate-y-1/2
+                                        opacity-0 scale-95
+                                        group-hover:opacity-100 group-hover:scale-100
+                                        transition-all duration-500
+                                        pointer-events-none"
+                                />
+                            )}
+                            {sample.link && (
+                                <a
+                                    ref={buttonRef}
+                                    href={sample.link}
+                                    target="_blank"
+                                    className={`absolute z-50 pointer-events-auto
+                                        -translate-x-1/2 -translate-y-1/2
+                                        bg-white text-black text-xs px-4 py-3
+                                        whitespace-nowrap
+                                        transition-opacity
+                                        ${isHovering
+                                            ? "opacity-100 duration-500 delay-300"
+                                            : "opacity-0 duration-100 delay-0"}`}
+                                    style={{
+                                        left: 0,
+                                        top: 0,
+                                    }}
+                                >
+                                    Visit site ↗
+                                </a>
+                            )}
+                    </div>                    
                 </div>
 
                 {/* Project information */}
