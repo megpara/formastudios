@@ -6,6 +6,7 @@ import Layout from "../components/Layout";
 import ScrollContainer from "../components/ScrollContainer";
 import Timestamp from "../components/Timestamp";
 import Header from "../components/Header";
+import Footer from "../components/Footer";
 
 export default function Home() {
     const contentRef = useRef(null);
@@ -118,19 +119,8 @@ export default function Home() {
                 </div>
 
                 {/* Footer */}
-                <div className="flex text-sm font-serif justify-between w-full">
-                    <div className="flex flex-col">
-                        <div className="font-display uppercase text-xs">
-                            Contact
-                        </div>
-                        <div>Email</div>
-                    </div>
+                <Footer/>
 
-                    <div className="flex flex-col">
-                        <Timestamp />
-                        <>Los Angeles, CA</>
-                    </div>
-                </div>
             </div>
 
             {/* Scroll prompt */}

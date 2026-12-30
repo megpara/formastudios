@@ -12,7 +12,7 @@ export default function Header() {
 
             <div className="flex justify-center gap-12 text-sm font-display">
                 <Link href="/about">About</Link>
-                <Link href="/">Services</Link>
+                <Link href="/services">Services</Link>
             </div>
         </div>
     );
