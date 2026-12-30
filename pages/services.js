@@ -1,8 +1,6 @@
-import { title } from "process";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import Layout from "../components/Layout";
-import { desc } from "framer-motion/client";
 
 const services = [
     {
@@ -10,7 +8,7 @@ const services = [
         title: "Shopify/Squarespace Portfolio and E-Commerce Websites",
         description: "New, fully-customized Shopify and Squarespace websites can be designed, developed, and launched within two weeks, pending availability. All FormaStudios projects feature custom layout creation and code injection, so that your site is unlike any other. Website maintenance and future updates are billed hourly upon request.",
         bulletPoints: {
-            title: "What's Included:",
+            title: "How We Work:",
             collection: [
                 {
                     title: "Consultation",
@@ -18,7 +16,7 @@ const services = [
                 },
                 {
                     title: "Feedback Rounds",
-                    description: "You will have the opportunity to give two rounds of feedback on the finished design to ensure your vision is met."
+                    description: "You will have the opportunity to give several rounds of feedback on the finished design to ensure your vision is met."
                 },
                 {
                     title: "Polished Website",
@@ -29,12 +27,14 @@ const services = [
                     description: "We will walk through your new website together to discuss how to make changes, manage products, view relevant analytics, etc. You will leave the site overview with documentation outlining everything we discussed for you to reference. "
                 }
             ]
-        }
+        },
+        examples: ["/dalma.mov", "/rosanna.mov", "/catherine.mov"]
     },
     {
         id: "02",
         title: "Next.js Custom Website Development",
-        description: "FormaStudios develops robust web applications with unique features using Next.js, Javascript, AWS, Vercel, and other technologies. We are well versed in web hosting, SSL, large datasets, and SEO. This is a great option for clients that need a standout page for a product, an immersive event, ticketing, an art experience, etc."
+        description: "FormaStudios develops robust web applications with unique features using Next.js, Javascript, AWS, Vercel, and other technologies. We are well versed in web hosting, SSL, large datasets, and SEO. This is a great option for clients that need a standout page for a product, an immersive event, ticketing, an art experience, etc.",
+        examples: ["/settling.mov", "/welldone.mov"],
     },
     {
         id: "03",
@@ -54,7 +54,8 @@ const services = [
     {
         id: "04",
         title: "Pre-Packaged Website Templates",
-        description: "Choose from a list of our pre-existing templates to have your site up and running within days."
+        description: "Choose from a list of our pre-existing templates to have your site up and running within days.",
+        examples: ["/empara.mov"],
     },
     {
         id: "05",
@@ -75,11 +76,27 @@ export default function Services() {
                     {services.map((service, index) => (
                         <div
                             key={index}
-                            className="py-8"
+                            className="py-16"
                         >
                             <div className="text-sm font-serif">{service.id}</div>
-                            <h2 className="text-2xl font-display pb-4">{service.title}</h2>
+                            <h2 className="text-xl font-display pb-4">{service.title}</h2>
                             <p className="text-[0.95rem] font-serif">{service.description}</p>
+                            {service.examples && (
+                                <div className="flex flex-wrap gap-6 my-8">
+                                    {service.examples.map((example, index) => (
+                                        <video
+                                            key={index}
+                                            src={example}
+                                            muted
+                                            playsInline
+                                            loop
+                                            autoPlay
+                                            preload="auto"
+                                            className="w-56 object-cover"
+                                        />
+                                    ))}
+                                </div>
+                            )}
                             {service.bulletPoints && (
                                 <div className="pl-8">
                                 <h3 className="text-lg font-display pt-4 pb-2">{service.bulletPoints.title}</h3>

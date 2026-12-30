@@ -4,7 +4,6 @@ import { gsap } from "gsap";
 
 import Layout from "../components/Layout";
 import ScrollContainer from "../components/ScrollContainer";
-import Timestamp from "../components/Timestamp";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 
